@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Trade Growth System · StoreSync</title>
+  <meta name="description" content="Modern Trade Growth System — an interactive retail growth operating system covering 47 modules across strategy, commerce, CRM, media, measurement, intelligence and scale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --panel:#ffffff;
+      --panel-2:#fafbfc;
+      --text:#172033;
+      --muted:#657184;
+      --border:#dfe4ed;
+      --dark:#172033;
+      --dark2:#0f1722;
+      --chip:#e9edf4;
+      --accent:#53657f;
+      --gold:#e2a33d;
+      --shadow:0 10px 30px rgba(18,32,51,.07);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    h1,.pillar-title{font-family:Sora,Inter,sans-serif}
+    .mod-no,.mod-title,.kpis span{font-family:'JetBrains Mono',monospace}
+    button{font:inherit}
+    .topnav{display:flex;align-items:center;justify-content:space-between;padding:0 0 16px;font-size:12px;font-weight:700}
+    .topnav a{color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;transition:.2s ease}
+    .topnav a:hover{border-color:var(--gold);color:#a3701c;transform:translateX(-2px)}
+    .topnav .crumb{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes sheen{0%{background-position:-200% 0}100%{background-position:200% 0}}
+    .hero-main{position:relative;overflow:hidden}
+    .hero-main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(226,163,61,.16) 45%,transparent 60%);background-size:250% 100%;animation:sheen 7s ease-in-out infinite}
+    .hero-main,.northstar{animation:fadeUp .7s ease both}
+    .northstar{animation-delay:.1s}
+    .pillar{animation:fadeUp .6s ease both}
+    .pillars .pillar:nth-child(1){animation-delay:.02s}.pillars .pillar:nth-child(2){animation-delay:.06s}.pillars .pillar:nth-child(3){animation-delay:.1s}.pillars .pillar:nth-child(4){animation-delay:.14s}.pillars .pillar:nth-child(5){animation-delay:.18s}.pillars .pillar:nth-child(6){animation-delay:.22s}.pillars .pillar:nth-child(7){animation-delay:.26s}.pillars .pillar:nth-child(8){animation-delay:.3s}
+    .mod{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+    .mod:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(18,32,51,.09);border-color:#c9d3e2}
+    .mod.open{border-color:var(--gold)}
+    .mod.open>button{background:rgba(226,163,61,.06)}
+    .legend button:hover,.control-btn:hover{border-color:var(--gold)}
+    .techflow span{transition:transform .15s ease}
+    .techflow span:hover{transform:translateY(-2px);background:#eef1f7}
+    @media (prefers-reduced-motion: reduce){.hero-main::after,.hero-main,.northstar,.pillar{animation:none}}
+    .page{
+      width:min(100%,1600px);
+      margin:0 auto;
+      padding:28px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .hero-main{
+      background:linear-gradient(135deg,#172033,#26364d);
+      color:white;
+      border-radius:22px;
+      padding:30px;
+      box-shadow:var(--shadow);
+    }
+    .eyebrow{
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      opacity:.72;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    h1{
+      font-size:clamp(28px,4vw,48px);
+      line-height:1.02;
+      margin:0 0 12px;
+      font-weight:900;
+    }
+    .hero-main p{
+      font-size:15px;
+      line-height:1.6;
+      margin:0;
+      max-width:840px;
+      opacity:.9;
+    }
+    .northstar{
+      border-radius:22px;
+      padding:24px;
+      background:var(--panel);
+      border:1px solid var(--border);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      box-shadow:var(--shadow);
+    }
+    .northstar strong{
+      font-size:22px;
+      line-height:1.2;
+      display:block;
+      margin:6px 0;
+    }
+    .northstar span{font-size:13px;color:var(--muted)}
+    .funnel{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      flex-wrap:wrap;
+      margin-top:16px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .funnel b{
+      padding:8px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+    }
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .legend{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .legend button,.control-btn{
+      border:1px solid var(--border);
+      background:var(--panel);
+      color:inherit;
+      border-radius:999px;
+      padding:10px 13px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .legend button:hover,.control-btn:hover{transform:translateY(-1px)}
+    .legend button[aria-pressed="true"]{
+      outline:2px solid var(--accent);
+      outline-offset:1px;
+    }
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      margin:8px 0 14px;
+    }
+    .map-wrap{
+      overflow-x:auto;
+      padding:2px 2px 14px;
+    }
+    .pillars{
+      display:grid;
+      grid-template-columns:repeat(8,minmax(260px,1fr));
+      gap:14px;
+      min-width:2200px;
+      align-items:start;
+    }
+    .pillar{
+      border-radius:18px;
+      border:1px solid var(--border);
+      background:var(--panel);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-width:0;
+    }
+    .pillar-head{
+      padding:17px 17px 15px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(180deg,#ffffff,#f8fafc);
+    }
+    .pillar-num{
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .pillar-title{
+      font-size:18px;
+      font-weight:900;
+      line-height:1.15;
+      margin-top:5px;
+    }
+    .pillar-sub{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:6px;
+      line-height:1.4;
+    }
+    .mods{padding:10px;display:grid;gap:8px}
+    .mod{
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:var(--panel-2);
+      overflow:hidden;
+    }
+    .mod button{
+      width:100%;
+      display:grid;
+      grid-template-columns:32px 1fr 18px;
+      gap:8px;
+      align-items:start;
+      border:0;
+      background:transparent;
+      color:inherit;
+      text-align:left;
+      padding:11px;
+      cursor:pointer;
+    }
+    .mod-no{
+      width:28px;
+      height:28px;
+      border-radius:8px;
+      display:grid;
+      place-items:center;
+      font-size:11px;
+      font-weight:900;
+      background:var(--chip);
+    }
+    .mod-title{
+      font-size:12px;
+      line-height:1.3;
+      font-weight:850;
+    }
+    .chev{
+      font-size:17px;
+      color:var(--muted);
+      transition:transform .18s ease;
+    }
+    .mod.open .chev{transform:rotate(90deg)}
+    .detail{
+      display:none;
+      padding:0 12px 12px 51px;
+      font-size:11px;
+      line-height:1.52;
+      color:#4b596c;
+    }
+    .mod.open .detail{display:block}
+    .detail ul{padding-left:16px;margin:6px 0 0}
+    .detail li{margin:3px 0}
+    .flowband,.endcard{
+      margin-top:18px;
+      border-radius:18px;
+      background:var(--panel);
+      border:1px solid var(--border);
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+    .flowtitle{
+      font-size:14px;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+    .techflow{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      flex-wrap:wrap;
+      font-size:11px;
+      font-weight:800;
+    }
+    .techflow span{
+      border:1px solid var(--border);
+      padding:8px 10px;
+      border-radius:10px;
+      background:var(--panel-2);
+    }
+    .arrow{opacity:.5}
+    .endstate{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .endcard{margin-top:0}
+    .endcard h3{font-size:15px;margin:0 0 10px}
+    .kpis{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:7px;
+      font-size:11px;
+    }
+    .kpis span{
+      padding:9px;
+      border-radius:9px;
+      background:var(--panel-2);
+      border:1px solid var(--border);
+    }
+    .principle{
+      margin-top:18px;
+      text-align:center;
+      padding:22px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#172033,#26364d);
+      color:white;
+      font-weight:900;
+      font-size:17px;
+      line-height:1.5;
+      box-shadow:var(--shadow);
+    }
+    .hidden-pillar{display:none}
+    footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:11px;
+      padding:22px 0 8px;
+    }
+    @media(max-width:900px){
+      .page{padding:18px}
+      .hero{grid-template-columns:1fr}
+      .endstate{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .page{padding:12px}
+      .hero-main,.northstar{padding:20px}
+      .kpis{grid-template-columns:1fr}
+      .pillars{min-width:2080px}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav"><a href="index.html">← StoreSync Hub</a><span class="crumb">03 / Growth</span></nav>
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Retail growth operating system</div>
+        <h1>Modern Trade Growth System</h1>
+        <p>One connected engine for physical stores, website, WhatsApp, central warehouse, customer data, CRM, paid media, loyalty, measurement and StoreSync intelligence.</p>
+        <div class="funnel">
+          <b>Acquire</b><span>→</span><b>Convert</b><span>→</span><b>Retain</b><span>→</span><b>Increase Spend</b><span>→</span><b>Advocacy</b>
+        </div>
+      </div>
+      <aside class="northstar">
+        <div class="eyebrow">North-star economics</div>
+        <strong>Customer Lifetime Value × Profitable Customers</strong>
+        <span>Not followers. Not reach. Not vanity metrics.</span>
+      </aside>
+    </section>
+
+    <div class="toolbar">
+      <div class="legend" role="group" aria-label="Filter pillars">
+        <button type="button" data-filter="all" aria-pressed="true">All 8 pillars</button>
+        <button type="button" data-filter="p1" aria-pressed="false">Strategy</button>
+        <button type="button" data-filter="p2" aria-pressed="false">Commerce</button>
+        <button type="button" data-filter="p3" aria-pressed="false">Demand</button>
+        <button type="button" data-filter="p4" aria-pressed="false">Lifecycle</button>
+        <button type="button" data-filter="p5" aria-pressed="false">Media</button>
+        <button type="button" data-filter="p6" aria-pressed="false">Measurement</button>
+        <button type="button" data-filter="p7" aria-pressed="false">Intelligence</button>
+        <button type="button" data-filter="p8" aria-pressed="false">Scale</button>
+      </div>
+      <div class="legend">
+        <button type="button" class="control-btn" id="expandAll">Expand all</button>
+        <button type="button" class="control-btn" id="collapseAll">Collapse all</button>
+      </div>
+    </div>
+
+    <div class="hint">Tap any numbered module to open its details. On smaller screens, scroll horizontally across the pillars.</div>
+
+    <div class="map-wrap">
+      <section class="pillars">
+
+        <article class="pillar" data-pillar="p1">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 01</div>
+            <div class="pillar-title">Strategy & Customer Architecture</div>
+            <div class="pillar-sub">Why we exist, who we serve and how a stranger becomes a loyal customer.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">01</span><span class="mod-title">Business objective</span><span class="chev">›</span></button><div class="detail">Know who discovered us, why they visited, what they bought, spend, return behavior, likely next need and next-best offer.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">02</span><span class="mod-title">Modern Trade positioning</span><span class="chev">›</span></button><div class="detail"><b>Everything your home needs. Easy to buy. Fairly priced. Always dependable.</b><ul><li>Availability</li><li>Fair value</li><li>Convenience</li><li>Trust</li><li>Speed</li></ul></div></div>
+            <div class="mod"><button type="button"><span class="mod-no">03</span><span class="mod-title">Core customer segments</span><span class="chev">›</span></button><div class="detail"><ul><li>Household manager</li><li>Young professional / couple</li><li>Family stock-up shopper</li><li>Deal hunter</li><li>Emergency / convenience shopper</li><li>Small business / institutional buyer</li></ul></div></div>
+            <div class="mod"><button type="button"><span class="mod-no">04</span><span class="mod-title">Master customer funnel</span><span class="chev">›</span></button><div class="detail">Awareness → Interest → First purchase → Customer identification → Second purchase → Habit → Loyalty → Advocacy → Win-back.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">05</span><span class="mod-title">One Modern Trade</span><span class="chev">›</span></button><div class="detail">Physical store + website + WhatsApp are one business and one customer experience, with StoreSync connecting inventory, transaction and follow-up.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p2">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 02</div>
+            <div class="pillar-title">Commerce & Store Experience</div>
+            <div class="pillar-sub">Make buying frictionless across WhatsApp, web and every branch.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">06</span><span class="mod-title">WhatsApp commerce desk</span><span class="chev">›</span></button><div class="detail">Shop products, offers, order, tracking, store finder, human support. Confirm availability, substitutions, total, delivery, address, payment and ETA. Target first response &lt;5 minutes. Track WhatsApp as a revenue-producing branch.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">07</span><span class="mod-title">Website built to sell</span><span class="chev">›</span></button><div class="detail">Search, categories, deals, essentials, arrivals, local popularity, monthly stock-up, bundles, recommendations, recently viewed and buy-again. Product pages show image, brand, size, price, availability, delivery, alternatives, reviews and WhatsApp help. Search tolerates Nepali/English variants and typos.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">08</span><span class="mod-title">Local store dominance</span><span class="chev">›</span></button><div class="detail">Build a 3–5 km catchment plan. Map households, apartments, schools, offices, hostels, restaurants, gyms, colleges, traffic, competitors, parking, walking routes and delivery density. Use T-30, T-14, T-7 and opening-weekend acquisition playbooks.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">09</span><span class="mod-title">Store becomes media</span><span class="chev">›</span></button><div class="detail">Outside signage, entrance campaign, supplier endcaps, clear shelf pricing, checkout impulse, receipt next-purchase mechanism, shopping bag with WhatsApp QR.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">26</span><span class="mod-title">Delivery is marketing</span><span class="chev">›</span></button><div class="detail">Track on-time delivery, complete-order %, substitutions, damage, wrong items, refunds and complaints. Rider, bag, packaging, invoice and WhatsApp updates are all brand touchpoints.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">27</span><span class="mod-title">Central warehouse advantage</span><span class="chev">›</span></button><div class="detail">Higher availability, larger online assortment, faster replenishment, bulk-buying economics, consistent branch assortment and online fulfillment.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p3">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 03</div>
+            <div class="pillar-title">Demand, Content & Promotions</div>
+            <div class="pillar-sub">Create demand without becoming a discount-only retailer.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">10</span><span class="mod-title">Content engine</span><span class="chev">›</span></button><div class="detail">Initial mix: 30% useful, 25% value/deals, 20% entertainment, 15% trust, 10% community. Adjust based on performance.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">11</span><span class="mod-title">Nepal-specific creative</span><span class="chev">›</span></button><div class="detail">Nepali homes, kitchens, festivals, family dynamics, humor, actual neighborhoods, local creators, real staff/customers and natural Nepali-English language use. Local feel, world-class execution.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">12</span><span class="mod-title">12-month promotional calendar</span><span class="chev">›</span></button><div class="detail">Dashain, Tihar, Teej, Holi, Nepali New Year, Maghe Sankranti, Janai Purnima, Mother's/Father's Day, school, wedding, winter, monsoon, summer and locally relevant Eid/Christmas periods. Build shopping missions, not generic greetings.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">13</span><span class="mod-title">Promotion architecture</span><span class="chev">›</span></button><div class="detail">Every promotion must do at least one job: acquire, increase basket, increase frequency, move stock, drive category trial, defend price perception, reactivate or create supplier-funded growth.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">14</span><span class="mod-title">Known Value Items</span><span class="chev">›</span></button><div class="detail">Track roughly 50–150 recognizable everyday items such as rice, oil, milk, eggs, sugar, noodles, detergent, soap, toothpaste and soft drinks to build price confidence without destroying margin everywhere.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">15</span><span class="mod-title">Basket-building promotions</span><span class="chev">›</span></button><div class="detail">Buy-more-save-more, bundles, spend thresholds, cross-sell and category activation. Objective: increase average order value, not merely transaction count.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p4">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 04</div>
+            <div class="pillar-title">Lifecycle, Loyalty & CRM</div>
+            <div class="pillar-sub">Turn first-time shoppers into predictable repeat customers.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">16</span><span class="mod-title">Modern Rewards</span><span class="chev">›</span></button><div class="detail">Mobile number becomes customer identity across store, web and WhatsApp. Reward frequency, spend, category breadth, online use, referrals and sustained activity. Test member prices versus invisible points.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">17</span><span class="mod-title">First → second purchase machine</span><span class="chev">›</span></button><div class="detail">Immediately: thank-you + receipt. Day 2: experience check. Day 5–10: reason to return. Day 15–25: category recommendation. Day 30: stronger reactivation. Core KPI: 30-day second-purchase rate.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">18</span><span class="mod-title">Predictive replenishment</span><span class="chev">›</span></button><div class="detail">Use estimated product cycles—e.g. diapers ~18 days, rice ~28 days, detergent ~35 days—to trigger timely reorder messaging instead of random promotion blasts.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">19</span><span class="mod-title">RFM customer intelligence</span><span class="chev">›</span></button><div class="detail">Recency + Frequency + Monetary → Champions, Loyal, Potential Loyalists, New, Promising, At Risk, Hibernating and Lost. Different customer = different marketing.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">20</span><span class="mod-title">Marketing database</span><span class="chev">›</span></button><div class="detail">Customer ID, phone, name, branch, location, signup, first/last purchase, purchase count, lifetime revenue/gross margin, AOV, favorite categories/brands, channel behavior, coupon use, discount dependency, opt-ins, campaign/referral source, RFM and churn risk. Include consent, privacy and communication preferences.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">24</span><span class="mod-title">Referral engine</span><span class="chev">›</span></button><div class="detail">Give X / Get Y only after qualifying purchase; monitor fraud and test cash, non-cash, category and threshold rewards.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">25</span><span class="mod-title">Reviews & reputation</span><span class="chev">›</span></button><div class="detail">Google, Facebook, comments and direct complaints. Service recovery: complaint → owner → resolution → customer contacted → root cause categorized.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p5">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 05</div>
+            <div class="pillar-title">Paid Media, Creators & Retail Media</div>
+            <div class="pillar-sub">Acquire efficiently and measure what actually produces profitable sales.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">21</span><span class="mod-title">Paid advertising architecture</span><span class="chev">›</span></button><div class="detail">Layer A awareness → B consideration → C conversion → D retention → E lookalike/similar acquisition. Seed similarity audiences from high-value repeat customers where allowed.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">22</span><span class="mod-title">Facebook deserves serious attention</span><span class="chev">›</span></button><div class="detail">Core initial infrastructure: Facebook + short-form video + WhatsApp + Google/Search + local physical marketing; scale other channels according to profitable incremental performance.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">23</span><span class="mod-title">Creator / influencer system</span><span class="chev">›</span></button><div class="detail">Three tiers: local micro-creators, category creators and larger creators. Every creator gets measurable code/link/QR/landing page/store coupon. Measure reach, engagement, traffic, new customers, orders, revenue, gross profit and repeat purchase.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">28</span><span class="mod-title">Supplier-funded retail media</span><span class="chev">›</span></button><div class="detail">Sell sponsored homepage/search, endcaps, sampling, checkout visibility, social/permissioned WhatsApp campaigns, category sponsorship, festival campaigns and launches. Report: reached X → bought Y → bought again Z.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p6">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 06</div>
+            <div class="pillar-title">Measurement & Growth Operations</div>
+            <div class="pillar-sub">Run marketing as a measurable operating discipline.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">29</span><span class="mod-title">Marketing measurement</span><span class="chev">›</span></button><div class="detail">Track acquisition, conversion, revenue, basket, retention, customer, promotion and marketing metrics in one executive dashboard.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">30</span><span class="mod-title">Contribution margin over ROAS</span><span class="chev">›</span></button><div class="detail">Revenue − COGS − discounts − payment fees − picking/packing − delivery subsidy − variable marketing = contribution margin. Growth must be economically healthy, not merely high-ROAS.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">31</span><span class="mod-title">Attribution system</span><span class="chev">›</span></button><div class="detail">Naming discipline such as META_KTM_BANESHWOR_OPENING_VIDEO_AUG26. Track source, campaign, creative, audience and offer. Use website parameters, WhatsApp links, creator codes, QR flyers and receipt codes.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">32</span><span class="mod-title">Experimentation program</span><span class="chev">›</span></button><div class="detail">Hypothesis → control → variant → primary metric → guardrail → test → document → keep winner → next experiment. Maintain a Growth Experiment Backlog.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">33</span><span class="mod-title">Weekly growth meeting</span><span class="chev">›</span></button><div class="detail">Review revenue vs target, new/repeat customers, CAC, AOV, gross margin, channel performance, top/failed campaigns, products, stockouts, online conversion, WhatsApp, delivery, complaints and experiments.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">34</span><span class="mod-title">Daily operating rhythm</span><span class="chev">›</span></button><div class="detail">Inventory feed → merchandising → marketing. Inputs: overstock, low stock, new/high-margin/supplier-funded products, slow movers, trends and branch availability.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">35</span><span class="mod-title">Customer research system</span><span class="chev">›</span></button><div class="detail">10–20 interviews/month across new, loyal, high-spend, online, store and churned customers. Ask about previous shop, friction, missing assortment, expensive items, convenience and switching triggers.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">36</span><span class="mod-title">Competitor intelligence</span><span class="chev">›</span></button><div class="detail">Weekly monitor KVI prices, promotions, assortment, delivery fees, minimum order, hours, social activity, UX, loyalty, store experience, reviews and new branches. Understand → identify gaps → differentiate.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">37</span><span class="mod-title">Brand standards</span><span class="chev">›</span></button><div class="detail">One company across store, website, WhatsApp, Facebook, TikTok, delivery, uniform, receipt, bag, shelf and service. Brand book: logo, type, color, photo/video, tone, languages, offers, prices, signage and employee communication.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p7">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 07</div>
+            <div class="pillar-title">StoreSync Intelligence Engine</div>
+            <div class="pillar-sub">Turn operating data into better decisions, personalization and lower CAC.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">38</span><span class="mod-title">Growth flywheel</span><span class="chev">›</span></button><div class="detail">More customers → more transaction data → better demand understanding → better inventory decisions → fewer stockouts/better assortment → better experience → higher repeat → more customer data → better personalization → more effective marketing → lower CAC → more customers.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">39</span><span class="mod-title">StoreSync intelligence advantage</span><span class="chev">›</span></button><div class="detail">Answer: who will buy this product, who will churn, who needs rice again, what promotion was incremental, which branch is losing customers, what to advertise today, what is bought together, who values discounts vs convenience.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">40</span><span class="mod-title">Habit-loop customer example</span><span class="chev">›</span></button><div class="detail">Example: Sita buys a Rs 3,800 household basket → StoreSync predicts replenishment around day 24 → permissioned reorder message → previous basket opens → she edits → Rs 3,100 reorder → repeats next month → habit lowers need for paid re-acquisition.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">41</span><span class="mod-title">Technology architecture</span><span class="chev">›</span></button><div class="detail">StoreSync connects POS, inventory, warehouse, website, WhatsApp, customer profiles, orders, payments, promotions, loyalty, delivery, CRM, attribution and analytics as the source of truth.</div></div>
+          </div>
+        </article>
+
+        <article class="pillar" data-pillar="p8">
+          <div class="pillar-head">
+            <div class="pillar-num">Pillar 08</div>
+            <div class="pillar-title">Nepal Reality, Team & Scale</div>
+            <div class="pillar-sub">Govern the system, build the right team and implement in the right order.</div>
+          </div>
+          <div class="mods">
+            <div class="mod"><button type="button"><span class="mod-no">42</span><span class="mod-title">Nepal-specific reality check</span><span class="chev">›</span></button><div class="detail">Start city-by-city rather than pretending nationwide e-commerce from day one. Treat QR/mobile payments as basic infrastructure. Design website/WhatsApp commerce for current Nepal e-commerce obligations and verify implementation with local legal/accounting professionals.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">43</span><span class="mod-title">What we explicitly do NOT do</span><span class="chev">›</span></button><div class="detail">No random boosted posts, bought followers, blanket discounting, likes-first measurement, untracked influencers, WhatsApp spam, ads for stockouts, unexplained channel inconsistency, premature app spending, blind foreign copying, siloed online customers, identical promos, branch openings without acquisition, revenue-only optimization or ungoverned data collection.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">44</span><span class="mod-title">Team structure</span><span class="chev">›</span></button><div class="detail">Head of Growth/Marketing overseeing Brand & Creative, Performance & Growth, CRM & Loyalty, E-commerce, Retail Marketing and Customer Insights. Early stage: build functions first; one person may cover several roles.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">45</span><span class="mod-title">KPI hierarchy</span><span class="chev">›</span></button><div class="detail">Founder/board: 1 Net Sales, 2 Gross/Contribution Margin, 3 Active Customers, 4 New Customers, 5 Repeat Purchase Rate, 6 Customer Acquisition Cost.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">46</span><span class="mod-title">First-year strategic phases</span><span class="chev">›</span></button><div class="detail"><b>0–3 Foundation:</b> positioning, research, analytics, IDs, web, WhatsApp, Google, social, content, opening playbook, attribution, CRM, dashboard.<br><br><b>3–6 Acquisition:</b> paid, creators, local acquisition, referral, SEO, calendar, KVI, CRO.<br><br><b>6–9 Retention:</b> lifecycle CRM, second purchase, RFM, loyalty, replenishment, win-back, recommendations.<br><br><b>9–18+ Intelligence:</b> predictive churn/replenishment, next-best-product, personalized offers, automated segmentation, incrementality, demand-informed advertising, supplier retail media.</div></div>
+            <div class="mod"><button type="button"><span class="mod-no">47</span><span class="mod-title">Ultimate founder system</span><span class="chev">›</span></button><div class="detail">One dashboard showing today's revenue, gross profit, orders, stores, online, WhatsApp, new/returning customers, CAC, AOV, 30-day repeat, marketing spend and contribution—plus recommended actions such as overstock promotions, replenishment campaigns and fixing stockouts before increasing ads.</div></div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+
+    <section class="flowband">
+      <div class="flowtitle">StoreSync data → intelligence loop</div>
+      <div class="techflow">
+        <span>Ad / Content / Search / Referral</span><i class="arrow">→</i>
+        <span>Website / WhatsApp / Store</span><i class="arrow">→</i>
+        <span>StoreSync Customer ID</span><i class="arrow">→</i>
+        <span>Transaction</span><i class="arrow">→</i>
+        <span>Customer Data Platform</span><i class="arrow">→</i>
+        <span>Segmentation</span><i class="arrow">→</i>
+        <span>Automation</span><i class="arrow">→</i>
+        <span>Personalized Marketing</span><i class="arrow">→</i>
+        <span>Next Transaction</span><i class="arrow">→</i>
+        <span>More Data ↻</span>
+      </div>
+    </section>
+
+    <section class="endstate">
+      <div class="endcard">
+        <h3>Founder dashboard — TODAY</h3>
+        <div class="kpis">
+          <span>Revenue · Rs X</span>
+          <span>Gross profit · Rs X</span>
+          <span>Orders · X</span>
+          <span>Stores · X</span>
+          <span>Online · X</span>
+          <span>WhatsApp · X</span>
+          <span>New customers · X</span>
+          <span>Returning · X</span>
+          <span>CAC · Rs X</span>
+          <span>AOV · Rs X</span>
+          <span>30-day repeat · X%</span>
+          <span>Marketing contribution · Rs X</span>
+        </div>
+      </div>
+      <div class="endcard">
+        <h3>Recommended actions</h3>
+        <div class="detail" style="display:block;padding:0;font-size:12px">
+          <ul>
+            <li>Overstock detected → run tested cleaning bundle to the right segment.</li>
+            <li>High-value customers entering replenishment window → launch reorder campaign.</li>
+            <li>Branch repeat rate falling because of stockouts → fix inventory before increasing ad spend.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="principle">
+      Modern Trade doesn't win because people saw more ads. It wins when buying from Modern Trade becomes the customer's easiest and most trusted shopping habit.
+    </div>
+
+    <footer>Modern Trade Growth System · 47-module interactive strategy map</footer>
+  </main>
+
+  <script>
+    const mods = [...document.querySelectorAll('.mod')];
+    const modButtons = [...document.querySelectorAll('.mod > button')];
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const pillars = [...document.querySelectorAll('[data-pillar]')];
+
+    modButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.mod').classList.toggle('open');
+      });
+    });
+
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filters.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        pillars.forEach(p => {
+          p.classList.toggle('hidden-pillar', filter !== 'all' && p.dataset.pillar !== filter);
+        });
+      });
+    });
+
+    document.getElementById('expandAll').addEventListener('click', () => {
+      mods.forEach(m => m.classList.add('open'));
+    });
+
+    document.getElementById('collapseAll').addEventListener('click', () => {
+      mods.forEach(m => m.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
